@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ebube Chukwukwuo — Frontend Engineer & Technical Product Manager</title>
+  <meta name="description" content="Product-minded Frontend Engineer & Technical Product Manager combining React, TypeScript, Figma UI/UX prototyping, Data Visualization, and AI-powered workflows." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       THEME ENGINE: CINEMATIC LIGHT (DEFAULT) & FUTURISTIC AURORA DARK
+       ========================================================================== */
+    :root,
+    [data-theme="light"] {
+      --bg-base: #f6f8fc;
+      --bg-gradient: radial-gradient(circle at 12% 15%, rgba(99, 102, 241, 0.11), transparent 38%),
+                     radial-gradient(circle at 88% 22%, rgba(16, 185, 129, 0.12), transparent 42%),
+                     radial-gradient(circle at 75% 88%, rgba(6, 182, 212, 0.10), transparent 45%),
+                     linear-gradient(180deg, #f8fafd 0%, #eef3f9 100%);
+      --bg-surface: rgba(255, 255, 255, 0.82);
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-card-alt: rgba(244, 247, 252, 0.92);
+      --bg-glass: rgba(248, 250, 253, 0.84);
+      --bg-console: #0b1120;
+      --text-primary: #0b1324;
+      --text-secondary: #3b4a66;
+      --text-muted: #64748b;
+      --accent-primary: #4f46e5;
+      --accent-secondary: #059669;
+      --accent-cyan: #0284c7;
+      --border-subtle: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(79, 70, 229, 0.38);
+      --shadow-card: 0 18px 45px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 24px 60px rgba(79, 70, 229, 0.13);
+      --spotlight-color: rgba(79, 70, 229, 0.09);
+      --card-radial: rgba(79, 70, 229, 0.10);
+      --canvas-node: rgba(79, 70, 229, 0.42);
+      --canvas-line: rgba(16, 185, 129, 0.14);
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #060913;
+      --bg-gradient: radial-gradient(circle at 14% 12%, rgba(99, 102, 241, 0.16), transparent 38%),
+                     radial-gradient(circle at 86% 24%, rgba(16, 185, 129, 0.14), transparent 42%),
+                     radial-gradient(circle at 80% 92%, rgba(16, 185, 129, 0.16), transparent 45%),
+                     linear-gradient(180deg, #060913 0%, #090e1c 100%);
+      --bg-surface: rgba(13, 20, 36, 0.78);
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --bg-card-alt: rgba(11, 17, 32, 0.90);
+      --bg-glass: rgba(8, 12, 24, 0.82);
+      --bg-console: rgba(9, 14, 26, 0.95);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-primary: #6366f1;
+      --accent-secondary: #10b981;
+      --accent-cyan: #06b6d4;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(99, 102, 241, 0.48);
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 24px 65px rgba(16, 185, 129, 0.14);
+      --spotlight-color: rgba(99, 102, 241, 0.14);
+      --card-radial: rgba(16, 185, 129, 0.13);
+      --canvas-node: rgba(16, 185, 129, 0.50);
+      --canvas-line: rgba(99, 102, 241, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Interactive Canvas & Cursor Spotlight */
+    #constellation-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #cursor-spotlight {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--spotlight-color) 0%, rgba(0, 0, 0, 0) 68%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.25s ease;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ==========================================================================
+       NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--bg-glass);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      font-size: 0.94rem;
+    }
+
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .icon-btn, .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      padding: 0.48rem 0.95rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-card);
+    }
+
+    .icon-btn:hover, .theme-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       INTERACTIVE HOVER CARD SYSTEM
+       ========================================================================== */
+    .hover-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease;
+      overflow: hidden;
+    }
+
+    .hover-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--card-radial), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .hover-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .hover-card:hover::before {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       HERO SECTION (Head from combo22.html + Right Profile Card from combo.html)
+       ========================================================================== */
+    .hero {
+      padding: 4rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(79, 70, 229, 0.08);
+      color: var(--accent-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.09);
+      color: var(--accent-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-secondary);
+      box-shadow: 0 0 10px var(--accent-secondary);
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title .gradient-text {
+      background: linear-gradient(95deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 660px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-subtitle strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.9rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.82rem 1.35rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-primary), #4338ca);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.28);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.82rem 1.25rem;
+      border-radius: 12px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    /* 4-Pillar Spec Display from combo22.html */
+    .architecture-pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    .arch-card {
+      padding: 0.95rem 1.1rem;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .arch-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+    }
+
+    .arch-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .arch-value {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Right-Hand Interactive Console Card from combo.html */
+    .profile-console {
+      border-radius: 22px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-strong);
+    }
+
+    .console-meta-top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .console-meta-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+    }
+
+    .console-meta-links a {
+      color: var(--accent-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .console-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .console-id {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .console-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .console-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .console-role {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .live-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent-secondary);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.32rem 0.68rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .console-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+      background: var(--bg-card-alt);
+      padding: 0.35rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 1rem;
+    }
+
+    .console-tab {
+      padding: 0.58rem 0.65rem;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.79rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .console-tab.active {
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .code-window {
+      background: var(--bg-console);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 14px;
+      padding: 1.1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+    }
+
+    .code-kw { color: #34d399; }
+    .code-key { color: #93c5fd; }
+    .code-str { color: #fde047; }
+    .code-num { color: #c084fc; }
+    .code-com { color: #64748b; }
+
+    .console-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .console-footer strong {
+      color: var(--accent-secondary);
+    }
+
+    /* ==========================================================================
+       SECTIONS & GLOBAL LENS CONTROLS
+       ========================================================================== */
+    section {
+      padding: 4.25rem 0;
+    }
+
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-primary);
+      margin-bottom: 0.45rem;
+      font-weight: 700;
+    }
+
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-top: 0.4rem;
+    }
+
+    .global-lens-bar {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 0.35rem;
+      border-radius: 12px;
+      gap: 0.4rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lens-btn {
+      padding: 0.55rem 1rem;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lens-btn.active {
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Stats Bar */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .metric-pill {
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .metric-pill strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    /* Grids */
+    .suite-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .case-study-stack {
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    .case-study-card {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    .case-preview-pane {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 16px;
+      padding: 1.35rem;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .preview-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+    }
+
+    .preview-top-bar a {
+      color: var(--accent-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .card-tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-body {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.3rem 0.68rem;
+      border-radius: 999px;
+      background: rgba(79, 70, 229, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: auto;
+    }
+
+    .btn-sm {
+      padding: 0.52rem 0.95rem;
+      border-radius: 9px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .btn-sm.primary {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .btn-sm.active-lens {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: rgba(79, 70, 229, 0.1);
+    }
+
+    .btn-sm:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .iframe-drawer {
+      grid-column: 1 / -1;
+      height: 360px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      display: none;
+      background: #ffffff;
+    }
+
+    .iframe-drawer.open {
+      display: block;
+    }
+
+    .iframe-drawer iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Toolkit & Operating System */
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .os-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .os-step-btn {
+      text-align: left;
+      padding: 1.25rem;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .os-step-btn.active {
+      border-color: var(--accent-primary);
+      background: rgba(79, 70, 229, 0.08);
+    }
+
+    .os-step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--accent-primary);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .os-detail-box {
+      padding: 1.45rem;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--accent-primary);
+      font-weight: 700;
+    }
+
+    /* Contact Section (Exact layout from combo.html) */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .contact-action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      max-width: 380px;
+    }
+
+    .input-group {
+      margin-bottom: 1rem;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    .input-group input, .input-group textarea {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .input-group input:focus, .input-group textarea:focus {
+      outline: 2px solid var(--accent-primary);
+      border-color: transparent;
+    }
+
+    .form-helper {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    footer {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-primary);
+    }
+
+    /* Modals (PRD & Command Palette) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 9, 19, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      max-width: 720px;
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 2rem;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-hover);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .case-study-card, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .architecture-pillars {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Constellation Canvas & Cursor Spotlight -->
+  <canvas id="constellation-canvas"></canvas>
+  <div id="cursor-spotlight"></div>
+
+  <div class="page-wrapper">
+    <!-- Top Navbar -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#top" class="brand">
+          <div class="brand-badge">EC</div>
+          <div class="brand-text">
+            <span>Ebube Chukwukwuo</span>
+            <span class="brand-sub">Frontend + Product (PM)</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#react-suite">React &amp; AI Suite (3)</a></li>
+          <li><a href="#case-studies">Case Studies (5)</a></li>
+          <li><a href="#toolkit">Toolkit</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="https://linkedin.com/in/ebube-chukwukwuo" target="_blank" rel="noopener" class="icon-btn" title="LinkedIn">in</a>
+          <button class="theme-btn" id="theme-toggle" aria-label="Toggle Theme">
+            <span id="theme-icon">☾</span>
+            <span id="theme-label">Futuristic Dark</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION: Head & 4 Architecture Cards from combo22.html + Right Profile Console from combo.html -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        
+        <!-- Left Column: Head Section & 4 Architecture Pillars -->
+        <div>
+          <div class="eyebrow-row">
+            <div class="eyebrow-pill" id="hero-mood-badge">
+              <span>CINEMATIC LIGHT // FRONTEND ENGINEER × PRODUCT MANAGER</span>
+            </div>
+            <div class="status-pill">
+              <span class="pulse-dot"></span>
+              <span>Available for Frontend Engineering, UI/UX &amp; Technical Product Roles</span>
+            </div>
+          </div>
+
+          <h1 class="hero-title">
+            Bridging <span class="gradient-text">Component-Driven React</span>, Figma Systems &amp; Product KPIs.
+          </h1>
+
+          <p class="hero-subtitle">
+            Product-minded Frontend Engineer &amp; Technical Product Manager combining 3+ years of product, sales, and commercial strategy with modern <strong>React, TypeScript, Figma UI/UX prototyping, Data Visualization, and AI-powered workflows</strong>. Every feature I build starts with a defensible PRD and ends with measurable user and revenue impact.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="https://portfolio-suite-ten.vercel.app" target="_blank" rel="noopener" class="btn-primary">
+              Launch Live React &amp; AI Suite ↗
+            </a>
+            <a href="#case-studies" class="btn-secondary">
+              Explore PRDs &amp; Case Studies ↓
+            </a>
+            <a href="Ebube Chukwukwuo CV.pdf" download class="btn-secondary">
+                View / Download CV 📄
+            </a>
+            <a href="mailto:ebubechukwukwuo@gmail.com" class="btn-secondary">
+              ebubechukwukwuo@gmail.com
+            </a>
+          </div>
+
+          <!-- 4-Pillar Display: Frontend Architecture, Design Systems, Data & AI, Product Strategy -->
+          <div class="architecture-pillars">
+            <div class="arch-card hover-card">
+              <div class="arch-label">FRONTEND ARCHITECTURE</div>
+              <div class="arch-value">React 18 • TypeScript • Tailwind CSS • State Reducers</div>
+            </div>
+            <div class="arch-card hover-card">
+              <div class="arch-label">DESIGN SYSTEMS &amp; UI/UX</div>
+              <div class="arch-value">Figma Auto-Layout • Design Tokens • WCAG 2.1 AA</div>
+            </div>
+            <div class="arch-card hover-card">
+              <div class="arch-label">DATA &amp; AI INTEGRATION</div>
+              <div class="arch-value">Recharts • Cohort Analytics • LLM Prompt Pipelines</div>
+            </div>
+            <div class="arch-card hover-card">
+              <div class="arch-label">PRODUCT STRATEGY</div>
+              <div class="arch-value">End-to-End PRDs • RICE Prioritization • KPI Ownership</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Profile Console Card from combo.html -->
+        <aside class="profile-console hover-card">
+          <div class="console-meta-top">
+            <span>✳ Available for High-Impact Frontend &amp; PM Roles</span>
+            <div class="console-meta-links">
+              <a href="mailto:ebubechukwukwuo@gmail.com">✉️ ebubechukwukwuo@gmail.com</a>
+              <a href="https://linkedin.com/in/ebube-chukwukwuo" target="_blank" rel="noopener">linkedin.com/in/ebube-chukwukwuo ↗</a>
+            </div>
+          </div>
+
+          <div class="console-header">
+            <div class="console-id">
+              <div class="console-avatar">EC</div>
+              <div>
+                <div class="console-name">Ebube Chukwukwuo</div>
+                <div class="console-role">Frontend Engineer &amp; Product Manager</div>
+              </div>
+            </div>
+            <span class="live-badge">● 8 APPS LIVE</span>
+          </div>
+
+          <div class="console-tabs">
+            <button class="console-tab active" data-console="frontend">&lt;/&gt; Frontend Architecture</button>
+            <button class="console-tab" data-console="product">◈ Product &amp; Analytics</button>
+          </div>
+
+          <div class="code-window" id="console-code-box">
+<pre><code><span class="code-kw">const</span> frontendArchitecture = {
+  <span class="code-key">core</span>: [<span class="code-str">"React 18"</span>, <span class="code-str">"TypeScript"</span>, <span class="code-str">"JavaScript (ES6+)"</span>, <span class="code-str">"HTML5/CSS3"</span>],
+  <span class="code-key">design</span>: <span class="code-str">"Figma UI/UX Prototyping &amp; Grid Systems"</span>,
+  <span class="code-key">shipped</span>: <span class="code-num">8</span> <span class="code-com">// 3 React Suite + 5 Netlify Builds</span>
+};</code></pre>
+          </div>
+
+          <div class="console-footer">
+            <span><strong>100% On-Time</strong> Task Delivery</span>
+            <span>3.75/5.0 CGPA</span>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CASE STUDY MODE // REACT & AI FLAGSHIP SUITE -->
+    <section id="react-suite">
+      <div class="container">
+        <div class="section-eyebrow">NEW FLAGSHIP SUITE // INTERACTIVE CASE STUDY MODE</div>
+        <div class="section-head-row">
+          <div>
+            <h2 class="section-title">Component-Driven React, Figma Design Systems &amp; AI Apps.</h2>
+            <p class="section-desc">
+              Hosted live in a unified interactive sandbox at <a href="https://portfolio-suite-ten.vercel.app" target="_blank" rel="noopener" style="color:var(--accent-primary);font-weight:600;">portfolio-suite-ten.vercel.app</a>. Switch lenses below to inspect Engineering Specs or Product Strategy &amp; PRDs.
+            </p>
+          </div>
+          <div class="global-lens-bar">
+            <button class="lens-btn active" data-lens="eng">⚡ Engineering &amp; UI/UX Lens</button>
+            <button class="lens-btn" data-lens="pm">📊 Product Strategy, PRD &amp; KPI Lens</button>
+          </div>
+        </div>
+
+        <div class="suite-grid">
+          <!-- PulseBI -->
+          <article class="hover-card">
+            <div class="card-tag-row">
+              <span>React • Recharts • AI Copilot</span>
+              <span class="lens-badge">⚡ Engineering &amp; UI/UX Spec</span>
+            </div>
+            <h3 class="card-title">PulseBI — AI Revenue &amp; Retention Analytics Suite</h3>
+            <p class="card-body lens-content"
+               data-eng="Built with modular, memoized React 18 hooks (useMemo) and Recharts ComposedCharts to slice multi-dimensional SaaS revenue records with zero frame drops, paired with a schema-driven AI Copilot sidebar and real-time Churn Simulator."
+               data-pm="Solves executive blind spots in B2B SaaS churn. Translates raw cohort telemetry into actionable Net Revenue Retention (NRR) levers and automated executive board summaries.">
+              Built with modular, memoized React 18 hooks (useMemo) and Recharts ComposedCharts to slice multi-dimensional SaaS revenue records with zero frame drops, paired with a schema-driven AI Copilot sidebar and real-time Churn Simulator.
+            </p>
+            <div class="chip-list">
+              <span class="chip">React 18 (useMemo)</span>
+              <span class="chip">Recharts</span>
+              <span class="chip">AI Copilot</span>
+              <span class="chip">Cohort Telemetry</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn-sm" onclick="openPrdModal('pulsebi')">📄 View Full PRD</button>
+              <a href="https://portfolio-suite-ten.vercel.app" target="_blank" rel="noopener" class="btn-sm primary">Launch Live App ↗</a>
+            </div>
+          </article>
+
+          <!-- FormaDS -->
+          <article class="hover-card">
+            <div class="card-tag-row">
+              <span>Figma Tokens • Compound React • WCAG 2.1</span>
+              <span class="lens-badge">⚡ Engineering &amp; UI/UX Spec</span>
+            </div>
+            <h3 class="card-title">FormaDS — Multi-Brand Figma-to-React Design System</h3>
+            <p class="card-body lens-content"
+               data-eng="Architected a 3-tier tokenized design system using React Context and Compound Component patterns, featuring a pure TypeScript WCAG 2.1 Relative Luminance contrast auditor."
+               data-pm="Eliminates design-to-engineering handoff drift across multi-brand squads by enforcing automated WCAG 2.1 AA accessibility compliance and live token inspection before code review.">
+              Architected a 3-tier tokenized design system using React Context and Compound Component patterns, featuring a pure TypeScript WCAG 2.1 Relative Luminance contrast auditor.
+            </p>
+            <div class="chip-list">
+              <span class="chip">Figma Auto-Layout</span>
+              <span class="chip">Design Tokens</span>
+              <span class="chip">Compound Components</span>
+              <span class="chip">WCAG 2.1 AA</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn-sm" onclick="openPrdModal('formads')">📄 View Full PRD</button>
+              <a href="https://portfolio-suite-ten.vercel.app" target="_blank" rel="noopener" class="btn-sm primary">Launch Live App ↗</a>
+            </div>
+          </article>
+
+          <!-- ScopeAI -->
+          <article class="hover-card">
+            <div class="card-tag-row">
+              <span>Product PRD • RICE Matrix • React Reducer</span>
+              <span class="lens-badge">⚡ Engineering &amp; UI/UX Spec</span>
+            </div>
+            <h3 class="card-title">ScopeAI — Feedback Sentiment &amp; RICE Prioritizer</h3>
+            <p class="card-body lens-content"
+               data-eng="Engineered a deterministic React useReducer state engine that dynamically calculates RICE scores ((Reach × Impact × Confidence) / Effort) via inline sliders and auto-generates evidence-backed 1-page PRDs."
+               data-pm="Replaces subjective backlog debates with quantitative RICE trade-off modeling, cutting sprint roadmap alignment cycles by 60%.">
+              Engineered a deterministic React useReducer state engine that dynamically calculates RICE scores ((Reach × Impact × Confidence) / Effort) via inline sliders and auto-generates evidence-backed 1-page PRDs.
+            </p>
+            <div class="chip-list">
+              <span class="chip">React useReducer</span>
+              <span class="chip">RICE Prioritization</span>
+              <span class="chip">Auto-PRD Spec</span>
+              <span class="chip">State Persistence</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn-sm" onclick="openPrdModal('scopeai')">📄 View Full PRD</button>
+              <a href="https://portfolio-suite-ten.vercel.app" target="_blank" rel="noopener" class="btn-sm primary">Launch Live App ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // PRODUCTION CASE STUDIES (5 NETLIFY PLATFORMS FROM COMBO.HTML) -->
+    <section id="case-studies">
+      <div class="container">
+        <div class="section-eyebrow">01 // PRODUCTION CASE STUDIES</div>
+        <div class="section-head-row">
+          <div>
+            <h2 class="section-title">5 Live Deployed Domain Applications (Netlify).</h2>
+            <p class="section-desc">
+              Evaluate every build through its <strong>Engineering Architecture</strong> or <strong>Product Strategy</strong> lens, or click <strong>⚡ Live Interactive App</strong> to test the live Netlify deployment directly inside the card.
+            </p>
+          </div>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-pill">
+            <strong>8 Live Apps</strong>
+            shipped &amp; deployed (Vercel + Netlify)
+          </div>
+          <div class="metric-pill">
+            <strong>100%</strong>
+            on-time sprint delivery record
+          </div>
+          <div class="metric-pill">
+            <strong>3.75 / 5.0</strong>
+            B.Sc. CGPA (Second Class Upper)
+          </div>
+          <div class="metric-pill">
+            <strong>9 A1s</strong>
+            WASSCE STEM Distinctions
+          </div>
+        </div>
+
+        <div class="case-study-stack">
+          <!-- 1. Meridian Geos -->
+          <article class="hover-card case-study-card">
+            <div class="case-preview-pane">
+              <div class="preview-top-bar">
+                <a href="https://meridiangeos.netlify.app" target="_blank" rel="noopener">https://meridiangeos.netlify.app</a>
+                <button class="btn-sm" onclick="toggleIframe('iframe-meridian', 'https://meridiangeos.netlify.app')">⚡ Live Interactive App</button>
+              </div>
+              <div>
+                <div class="card-tag-row">
+                  <span>FLAGSHIP DOMAIN PLATFORM // GEOSCIENCE &amp; MINING</span>
+                  <span>WCAG AA · RESPONSIVE</span>
+                </div>
+                <h4 style="font-size:1.05rem;margin-bottom:0.35rem;">Geotechnical &amp; Mineral Intelligence UI</h4>
+                <p style="font-size:0.86rem;color:var(--text-secondary);">Structured service taxonomy, field mapping data presentation, and interactive client consultation funnels.</p>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border-subtle);">
+                <span><strong>Domain Edge:</strong> B.Sc. Geology &amp; Mining + Frontend UI</span>
+                <a href="https://meridiangeos.netlify.app" target="_blank" rel="noopener" style="color:var(--accent-primary);text-decoration:none;font-weight:600;">🌐 meridiangeos.netlify.app ↗</a>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;">
+              <div class="card-tag-row"><span>Flagship Industry Solution</span></div>
+              <h3 class="card-title">1. Meridian Geos (Flagship)</h3>
+              <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.85rem;">Enterprise geological, geospatial mapping, and mineral exploration digital platform.</p>
+              <p class="card-body lens-content"
+                 data-eng="Engineering Architecture — Built a modular, mobile-responsive interface using semantic HTML5, modern CSS Grid/Flexbox layout systems, and interactive JavaScript components with optimized asset rendering and cross-browser compatibility."
+                 data-pm="Product Strategy — Combines B.Sc. Geology & Mining domain expertise with conversion-focused UX to structure technical mineral consultation funnels and geospatial service discovery.">
+                Engineering Architecture — Built a modular, mobile-responsive interface using semantic HTML5, modern CSS Grid/Flexbox layout systems, and interactive JavaScript components with optimized asset rendering and cross-browser compatibility.
+              </p>
+              <div class="chip-list">
+                <span class="chip">HTML5 Architecture</span>
+                <span class="chip">CSS3 Grid &amp; Flexbox</span>
+                <span class="chip">JavaScript (ES6+)</span>
+                <span class="chip">Figma UI/UX</span>
+                <span class="chip">Netlify CI/CD</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://meridiangeos.netlify.app" target="_blank" rel="noopener" class="btn-sm primary">Launch Site ↗</a>
+                <button class="btn-sm" onclick="openPrdModal('meridian')">📄 View Full PRD</button>
+              </div>
+            </div>
+            <div class="iframe-drawer" id="iframe-meridian"><iframe></iframe></div>
+          </article>
+
+          <!-- 2. SalesPR -->
+          <article class="hover-card case-study-card">
+            <div class="case-preview-pane">
+              <div class="preview-top-bar">
+                <a href="https://salespr.netlify.app" target="_blank" rel="noopener">https://salespr.netlify.app</a>
+                <button class="btn-sm" onclick="toggleIframe('iframe-salespr', 'https://salespr.netlify.app')">⚡ Live Interactive App</button>
+              </div>
+              <div>
+                <div class="card-tag-row">
+                  <span>REVENUE &amp; LOGISTICS TELEMETRY</span>
+                  <span>DASHBOARD UI</span>
+                </div>
+                <h4 style="font-size:1.05rem;margin-bottom:0.35rem;">KPI &amp; Accountability Framework</h4>
+                <p style="font-size:0.86rem;color:var(--text-secondary);">Structured sales reporting, resource scheduling, and team performance views.</p>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border-subtle);">
+                <span><strong>Origin:</strong> 2+ Yrs Sales Management</span>
+                <a href="https://salespr.netlify.app" target="_blank" rel="noopener" style="color:var(--accent-primary);text-decoration:none;font-weight:600;">🌐 salespr.netlify.app ↗</a>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;">
+              <div class="card-tag-row"><span>CRM Analytics • Pipeline UI</span></div>
+              <h3 class="card-title">2. SalesPR — Revenue &amp; Pipeline Performance Suite</h3>
+              <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.85rem;">Sales performance reporting, analytics, and operational accountability portal.</p>
+              <p class="card-body lens-content"
+                 data-eng="Engineering Architecture — Developed responsive KPI summary cards, structured data reporting views, and interactive UI controls using CSS Grid, Flexbox, and modular JavaScript DOM manipulation."
+                 data-pm="Product Strategy — Directly informed by 2+ years as Assistant Sales Manager—standardizes daily pipeline reporting, resource scheduling, and sales team accountability.">
+                Engineering Architecture — Developed responsive KPI summary cards, structured data reporting views, and interactive UI controls using CSS Grid, Flexbox, and modular JavaScript DOM manipulation.
+              </p>
+              <div class="chip-list">
+                <span class="chip">JavaScript</span>
+                <span class="chip">Data Visualization UI</span>
+                <span class="chip">Responsive CSS Grid</span>
+                <span class="chip">Component Design</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://salespr.netlify.app" target="_blank" rel="noopener" class="btn-sm primary">Launch Site ↗</a>
+                <button class="btn-sm" onclick="openPrdModal('salespr')">📄 View Full PRD</button>
+              </div>
+            </div>
+            <div class="iframe-drawer" id="iframe-salespr"><iframe></iframe></div>
+          </article>
+
+          <!-- 3. Settlor -->
+          <article class="hover-card case-study-card">
+            <div class="case-preview-pane">
+              <div class="preview-top-bar">
+                <a href="https://settlor.netlify.app" target="_blank" rel="noopener">https://settlor.netlify.app</a>
+                <button class="btn-sm" onclick="toggleIframe('iframe-settlor', 'https://settlor.netlify.app')">⚡ Live Interactive App</button>
+              </div>
+              <div>
+                <div class="card-tag-row">
+                  <span>FINTECH &amp; RECONCILIATION WORKFLOW</span>
+                  <span>VALIDATED FORMS</span>
+                </div>
+                <h4 style="font-size:1.05rem;margin-bottom:0.35rem;">Settlement &amp; Ledger Clarity</h4>
+                <p style="font-size:0.86rem;color:var(--text-secondary);">Streamlined transaction tracking, status verification, and error-resistant inputs.</p>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border-subtle);">
+                <span><strong>Focus:</strong> Zero-Friction UX</span>
+                <a href="https://settlor.netlify.app" target="_blank" rel="noopener" style="color:var(--accent-primary);text-decoration:none;font-weight:600;">🌐 settlor.netlify.app ↗</a>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;">
+              <div class="card-tag-row"><span>Fintech UI • Reconciliation</span></div>
+              <h3 class="card-title">3. Settlor — Financial Settlement &amp; Clearing Workflow</h3>
+              <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.85rem;">Financial settlement, reconciliation, and transparent status tracking application.</p>
+              <p class="card-body lens-content"
+                 data-eng="Engineering Architecture — Engineered reusable UI primitives, client-side numerical validation, and responsive tabular layouts for rapid verification across desktop and mobile devices."
+                 data-pm="Product Strategy — Reduces reconciliation friction and manual input errors with transparent status verification and high-trust financial ledger clarity.">
+                Engineering Architecture — Engineered reusable UI primitives, client-side numerical validation, and responsive tabular layouts for rapid verification across desktop and mobile devices.
+              </p>
+              <div class="chip-list">
+                <span class="chip">React / JavaScript</span>
+                <span class="chip">Form Validation</span>
+                <span class="chip">Tabular UI Systems</span>
+                <span class="chip">Cross-Browser QA</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://settlor.netlify.app" target="_blank" rel="noopener" class="btn-sm primary">Launch Site ↗</a>
+                <button class="btn-sm" onclick="openPrdModal('settlor')">📄 View Full PRD</button>
+              </div>
+            </div>
+            <div class="iframe-drawer" id="iframe-settlor"><iframe></iframe></div>
+          </article>
+
+          <!-- 4. Appli-Track -->
+          <article class="hover-card case-study-card">
+            <div class="case-preview-pane">
+              <div class="preview-top-bar">
+                <a href="https://appli-track.netlify.app" target="_blank" rel="noopener">https://appli-track.netlify.app</a>
+                <button class="btn-sm" onclick="toggleIframe('iframe-applitrack', 'https://appli-track.netlify.app')">⚡ Live Interactive App</button>
+              </div>
+              <div>
+                <div class="card-tag-row">
+                  <span>PIPELINE &amp; FUNNEL MANAGEMENT</span>
+                  <span>STATE ENGINE</span>
+                </div>
+                <h4 style="font-size:1.05rem;margin-bottom:0.35rem;">Stage-Gate Conversion Tracker</h4>
+                <p style="font-size:0.86rem;color:var(--text-secondary);">Centralized pipeline filtering, status transitions, and follow-up telemetry.</p>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border-subtle);">
+                <span><strong>Pattern:</strong> CRUD + Funnel UX</span>
+                <a href="https://appli-track.netlify.app" target="_blank" rel="noopener" style="color:var(--accent-primary);text-decoration:none;font-weight:600;">🌐 appli-track.netlify.app ↗</a>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;">
+              <div class="card-tag-row"><span>Workflow State • Pipeline Tracker</span></div>
+              <h3 class="card-title">4. Appli-Track — End-to-End Application Lifecycle Tracker</h3>
+              <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.85rem;">Opportunity pipeline, stage-gate funnel, and recruitment workflow tracker.</p>
+              <p class="card-body lens-content"
+                 data-eng="Engineering Architecture — Built dynamic client-side state management, multi-criteria filtering, and validated form inputs with instant DOM reconciliation and responsive layout cards."
+                 data-pm="Product Strategy — Eliminates opportunity drop-offs by centralizing stage-gate status transitions, follow-up telemetry, and conversion funnel visibility.">
+                Engineering Architecture — Built dynamic client-side state management, multi-criteria filtering, and validated form inputs with instant DOM reconciliation and responsive layout cards.
+              </p>
+              <div class="chip-list">
+                <span class="chip">JavaScript (ES6+)</span>
+                <span class="chip">State Management</span>
+                <span class="chip">Dynamic Filtering</span>
+                <span class="chip">HTML5 / CSS3</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://appli-track.netlify.app" target="_blank" rel="noopener" class="btn-sm primary">Launch Site ↗</a>
+                <button class="btn-sm" onclick="openPrdModal('applitrack')">📄 View Full PRD</button>
+              </div>
+            </div>
+            <div class="iframe-drawer" id="iframe-applitrack"><iframe></iframe></div>
+          </article>
+
+          <!-- 5. TrackKTask -->
+          <article class="hover-card case-study-card">
+            <div class="case-preview-pane">
+              <div class="preview-top-bar">
+                <a href="https://trackktask.netlify.app" target="_blank" rel="noopener">https://trackktask.netlify.app</a>
+                <button class="btn-sm" onclick="toggleIframe('iframe-trackktask', 'https://trackktask.netlify.app')">⚡ Live Interactive App</button>
+              </div>
+              <div>
+                <div class="card-tag-row">
+                  <span>AGILE SPRINT &amp; TASK EXECUTION</span>
+                  <span>PERSISTENT STATE</span>
+                </div>
+                <h4 style="font-size:1.05rem;margin-bottom:0.35rem;">Sprint Deliverable Workspace</h4>
+                <p style="font-size:0.86rem;color:var(--text-secondary);">Task prioritization, milestone completion states, and zero-latency interactions.</p>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border-subtle);">
+                <span><strong>PM Link:</strong> Betechified Agile Ops</span>
+                <a href="https://trackktask.netlify.app" target="_blank" rel="noopener" style="color:var(--accent-primary);text-decoration:none;font-weight:600;">🌐 trackktask.netlify.app ↗</a>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;">
+              <div class="card-tag-row"><span>Sprint Execution • Productivity UI</span></div>
+              <h3 class="card-title">5. TrackKTask — Agile Task &amp; Sprint Execution Manager</h3>
+              <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.85rem;">Agile sprint execution, task prioritization, and milestone delivery workspace.</p>
+              <p class="card-body lens-content"
+                 data-eng="Engineering Architecture — Implemented event-driven JavaScript task lifecycle handlers, local state persistence, and accessible keyboard-friendly UI controls."
+                 data-pm="Product Strategy — Inspired by agile sprint execution at Betechified—enables ruthless prioritization, milestone tracking, and 100% on-time task delivery.">
+                Engineering Architecture — Implemented event-driven JavaScript task lifecycle handlers, local state persistence, and accessible keyboard-friendly UI controls.
+              </p>
+              <div class="chip-list">
+                <span class="chip">JavaScript Events</span>
+                <span class="chip">Local Storage API</span>
+                <span class="chip">Responsive UI</span>
+                <span class="chip">Accessibility</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://trackktask.netlify.app" target="_blank" rel="noopener" class="btn-sm primary">Launch Site ↗</a>
+                <button class="btn-sm" onclick="openPrdModal('trackktask')">📄 View Full PRD</button>
+              </div>
+            </div>
+            <div class="iframe-drawer" id="iframe-trackktask"><iframe></iframe></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // DUAL-DISCIPLINE TOOLKIT -->
+    <section id="toolkit">
+      <div class="container">
+        <div class="section-eyebrow">02 // DUAL-DISCIPLINE TOOLKIT</div>
+        <div class="section-head-row">
+          <div>
+            <h2 class="section-title">Product strategy. Engineering craft.</h2>
+            <p class="section-desc">Combining scientific data analysis, agile product management, Figma UI/UX prototyping, and modern frontend engineering.</p>
+          </div>
+        </div>
+
+        <div class="toolkit-grid">
+          <div class="hover-card">
+            <h3 class="card-title">Frontend Engineering &amp; UI Prototyping</h3>
+            <p class="card-body">Trained at TS Academy in building responsive, accessible, cross-browser web interfaces and converting Figma design concepts into clean production code.</p>
+            <div class="chip-list">
+              <span class="chip">React 18</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">JavaScript (ES6+)</span>
+              <span class="chip">Tailwind CSS</span>
+              <span class="chip">HTML5 &amp; CSS3 (Grid &amp; Flexbox)</span>
+              <span class="chip">Figma (UI/UX Prototyping)</span>
+              <span class="chip">DOM Manipulation &amp; Events</span>
+              <span class="chip">Form Validation</span>
+              <span class="chip">Git &amp; GitHub</span>
+            </div>
+          </div>
+
+          <div class="hover-card">
+            <h3 class="card-title">Product Management &amp; Operations</h3>
+            <p class="card-body">Coordinating cross-functional teams, authoring defensible PRDs, analyzing operational datasets, and driving on-schedule agile execution.</p>
+            <div class="chip-list">
+              <span class="chip">Product Management</span>
+              <span class="chip">End-to-End PRDs</span>
+              <span class="chip">RICE Prioritization</span>
+              <span class="chip">Agile Methodologies</span>
+              <span class="chip">Data Analysis &amp; Visualization</span>
+              <span class="chip">Workflow Optimization</span>
+              <span class="chip">Stakeholder Alignment</span>
+            </div>
+          </div>
+
+          <div class="hover-card">
+            <h3 class="card-title">Academic &amp; STEM Honours</h3>
+            <p class="card-body">Graduated with Second Class Honours (Upper Division) in Geology &amp; Mining (ESUT) after earning Overall Best Graduating Student honours at Tansi International College with 9 STEM distinctions.</p>
+            <div class="chip-list">
+              <span class="chip">3.75 / 5.0 B.Sc. CGPA</span>
+              <span class="chip">Second Class Upper</span>
+              <span class="chip">9 A1s WASSCE Overall Best Graduate</span>
+              <span class="chip">Quantitative Systems Analysis</span>
+            </div>
+          </div>
+
+          <div class="hover-card">
+            <h3 class="card-title">Data, Documentation &amp; AI Workflows</h3>
+            <p class="card-body">Scientific report writing, technical documentation, Recharts &amp; BI telemetry, Microsoft Office Suite (Excel, PowerPoint, Word), and AI-augmented digital productivity workflows.</p>
+            <div class="chip-list">
+              <span class="chip">Recharts &amp; Cohort Analytics</span>
+              <span class="chip">LLM Prompt Pipelines</span>
+              <span class="chip">Technical Documentation</span>
+              <span class="chip">Excel &amp; BI Modeling</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // END-TO-END OPERATING SYSTEM -->
+    <section id="process">
+      <div class="container">
+        <div class="section-eyebrow">03 // END-TO-END OPERATING SYSTEM</div>
+        <div class="section-head-row">
+          <div>
+            <h2 class="section-title">How I take products from 0 to 1.</h2>
+            <p class="section-desc">Select a phase to see how my analytical background, product management, and frontend engineering connect.</p>
+          </div>
+        </div>
+
+        <div class="os-steps">
+          <button class="os-step-btn active" onclick="setOsStep(0)">
+            <div class="os-step-num">01 / ANALYZE</div>
+            <strong>Audit systems &amp; data</strong>
+            <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:0.25rem;">Uncover operational bottlenecks &amp; user needs.</div>
+          </button>
+          <button class="os-step-btn" onclick="setOsStep(1)">
+            <div class="os-step-num">02 / STRUCTURE</div>
+            <strong>Define scope &amp; tasks</strong>
+            <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:0.25rem;">Translate requirements into execution plans.</div>
+          </button>
+          <button class="os-step-btn" onclick="setOsStep(2)">
+            <div class="os-step-num">03 / DESIGN &amp; BUILD</div>
+            <strong>Prototype &amp; code UI</strong>
+            <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:0.25rem;">Figma, React, TypeScript, JavaScript, HTML5 &amp; CSS3.</div>
+          </button>
+          <button class="os-step-btn" onclick="setOsStep(3)">
+            <div class="os-step-num">04 / DELIVER</div>
+            <strong>Ship &amp; measure</strong>
+            <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:0.25rem;">Git/GitHub version control, QA &amp; Vercel/Netlify deploy.</div>
+          </button>
+        </div>
+
+        <div class="os-detail-box" id="os-detail">
+          <strong style="color:var(--text-primary);">01 / Analyze:</strong> Drawing on my scientific training and Product Management experience at Betechified, I analyze operational datasets and user workflows to pinpoint inefficiencies and high-value opportunities.
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // CAREER & ACADEMIC TRAJECTORY -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-eyebrow">04 // CAREER &amp; ACADEMIC TRAJECTORY</div>
+        <div class="section-head-row">
+          <div>
+            <h2 class="section-title">Experience &amp; Education.</h2>
+            <p class="section-desc">Unlike developers who only focus on syntax, my background across Product Management, B2B Sales Leadership, and Frontend Software Engineering allows me to translate revenue targets directly into scalable React architectures.</p>
+          </div>
+          <a href="Ebube Chukwukwuo CV.pdf" download class="btn-secondary">📄 View / Download Full CV</a>
+        </div>
+
+        <div class="timeline">
+          <div class="hover-card timeline-item">
+            <div class="timeline-date">1. APR – SEP 2026</div>
+            <div>
+              <h3 class="card-title">Frontend Engineering (Trainee) · TS Academy</h3>
+              <p class="card-body" style="margin-bottom:0;">Completed intensive practical training in HTML5, CSS3, JavaScript, React, TypeScript, and responsive web development. Built and styled reusable accessible components using Flexbox and Grid, implemented DOM manipulation and form validation, and shipped 8 production web applications across Vercel and Netlify.</p>
+            </div>
+          </div>
+
+          <div class="hover-card timeline-item">
+            <div class="timeline-date">2. 2025</div>
+            <div>
+              <h3 class="card-title">Product Management (Intern) · Betechified</h3>
+              <p class="card-body" style="margin-bottom:0;">Coordinated cross-functional teams to deliver product solutions and technical projects on schedule. Authored PRDs and sprint prioritization roadmaps, analysed operational datasets to identify process inefficiencies, translated complex technical requirements into structured development tasks, and achieved 100% on-time task delivery.</p>
+            </div>
+          </div>
+
+          <div class="hover-card timeline-item">
+            <div class="timeline-date">3. 2021 — 2025</div>
+            <div>
+              <h3 class="card-title">B.Sc. Geology and Mining · Enugu State University of Science and Technology</h3>
+              <p class="card-body" style="margin-bottom:0;">Graduated with Second Class Honours, Upper Division (<strong>CGPA: 3.75/5.00</strong>). Conducted geological field mapping expeditions, statistical modeling, and laboratory geochemical data analyses.</p>
+            </div>
+          </div>
+
+          <div class="hover-card timeline-item">
+            <div class="timeline-date">4. 2022 — 2024</div>
+            <div>
+              <h3 class="card-title">Assistant Sales Manager · Dammy Brown Investment Limited</h3>
+              <p class="card-body" style="margin-bottom:0;">Managed end-to-end operational workflows, commercial pipeline tracking, logistics coordination, and resource scheduling. Supervised team activities and designed a structured performance reporting framework that measurably improved accountability across the sales function.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 // INITIATE COLLABORATION (Exact Layout from combo.html) -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-eyebrow">05 // INITIATE COLLABORATION</div>
+        <div class="contact-grid">
+          <div>
+            <h2 class="section-title">Let’s build your next high-impact product.</h2>
+            <p class="section-desc">
+              Available for Frontend Developer, Product Manager, and hybrid Product Engineering roles or consulting engagements.
+            </p>
+
+            <div class="contact-action-stack">
+              <button class="btn-secondary" id="copy-email-btn" onclick="copyEmail()">
+                ebubechukwukwuo@gmail.com &nbsp;📋 Copy
+              </button>
+              <a href="https://linkedin.com/in/ebube-chukwukwuo" target="_blank" rel="noopener" class="btn-secondary">
+                Connect on LinkedIn ↗
+              </a>
+              <a href="Ebube Chukwukwuo CV.pdf" download class="btn-primary">
+                 Download Ebube Chukwukwuo CV.pdf ↓
+              </a>
+            </div>
+          </div>
+
+          <form class="hover-card" onsubmit="handleContact(event)">
+            <div class="input-group">
+              <label for="c-name">Your Name</label>
+              <input type="text" id="c-name" placeholder="Jane Doe" required />
+            </div>
+            <div class="input-group">
+              <label for="c-email">Email Address</label>
+              <input type="email" id="c-email" placeholder="jane@company.com" required />
+            </div>
+            <div class="input-group">
+              <label for="c-msg">Project or Role Details</label>
+              <textarea id="c-msg" rows="4" placeholder="Tell me about the project scope, timeline, or role..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">
+              Prepare Email Message ↗
+            </button>
+            <div class="form-helper">
+              Opens your email client pre-addressed to ebubechukwukwuo@gmail.com.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER (Exact Links from combo.html) -->
+    <footer>
+      <div class="container footer-inner">
+        <div>© 2026 Ebube Chukwukwuo · Frontend Developer &amp; Product Manager</div>
+        <div class="footer-links">
+          <a href="https://linkedin.com/in/ebube-chukwukwuo" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://portfolio-suite-ten.vercel.app" target="_blank" rel="noopener">React Suite ↗</a>
+          <a href="https://meridiangeos.netlify.app" target="_blank" rel="noopener">MeridianGeos ↗</a>
+          <a href="https://salespr.netlify.app" target="_blank" rel="noopener">SalesPR ↗</a>
+          <a href="https://settlor.netlify.app" target="_blank" rel="noopener">Settlor ↗</a>
+          <a href="https://appli-track.netlify.app" target="_blank" rel="noopener">Appli-Track ↗</a>
+          <a href="https://trackktask.netlify.app" target="_blank" rel="noopener">TrackKTask ↗</a>
+          <a href="#top">Top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PRD Modal -->
+  <div class="modal-backdrop" id="prd-modal" onclick="closePrdModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <span class="section-eyebrow">PRODUCT REQUIREMENTS DOCUMENT (PRD)</span>
+        <button class="btn-sm" onclick="closePrdModal()">✕ Close</button>
+      </div>
+      <h3 class="card-title" id="modal-title" style="font-size:1.55rem;"></h3>
+      <div id="modal-body" style="color:var(--text-secondary);font-size:0.94rem;display:grid;gap:0.85rem;margin-top:1rem;"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Theme Switcher (Cinematic Light <-> Futuristic Dark)
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeLabel = document.getElementById('theme-label');
+    const heroMoodBadge = document.getElementById('hero-mood-badge');
+
+    themeToggle.addEventListener('click', () => {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      if (next === 'light') {
+        themeIcon.textContent = '☾';
+        themeLabel.textContent = 'Futuristic Dark';
+        heroMoodBadge.innerHTML = '<span>CINEMATIC LIGHT // FRONTEND ENGINEER × PRODUCT MANAGER</span>';
+      } else {
+        themeIcon.textContent = '☼';
+        themeLabel.textContent = 'Cinematic Light';
+        heroMoodBadge.innerHTML = '<span>FUTURISTIC DARK // FRONTEND ENGINEER × PRODUCT MANAGER</span>';
+      }
+    });
+
+    // 2. Right-Hand Console Code Switcher
+    const consoleTabs = document.querySelectorAll('.console-tab');
+    const consoleCodeBox = document.getElementById('console-code-box');
+
+    const consoleSnippets = {
+      frontend: `<pre><code><span class="code-kw">const</span> frontendArchitecture = {
+  <span class="code-key">core</span>: [<span class="code-str">"React 18"</span>, <span class="code-str">"TypeScript"</span>, <span class="code-str">"JavaScript (ES6+)"</span>, <span class="code-str">"HTML5/CSS3"</span>],
+  <span class="code-key">design</span>: <span class="code-str">"Figma UI/UX Prototyping &amp; Grid Systems"</span>,
+  <span class="code-key">shipped</span>: <span class="code-num">8</span> <span class="code-com">// 3 React Suite + 5 Netlify Builds</span>
+};</code></pre>`,
+      product: `<pre><code><span class="code-kw">const</span> productStrategy = {
+  <span class="code-key">framework</span>: [<span class="code-str">"End-to-End PRDs"</span>, <span class="code-str">"RICE Prioritization"</span>, <span class="code-str">"Agile Sprints"</span>],
+  <span class="code-key">analytics</span>: <span class="code-str">"Cohort Retention, KPI Telemetry &amp; Funnel UX"</span>,
+  <span class="code-key">deliveryRate</span>: <span class="code-str">"100% On-Time"</span> <span class="code-com">// Betechified &amp; Commercial Ops</span>
+};</code></pre>`
+    };
+
+    consoleTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        consoleTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        consoleCodeBox.innerHTML = consoleSnippets[tab.dataset.console];
+      });
+    });
+
+    // 3. Global Engineering vs Product Strategy Lens Switcher
+    const lensBtns = document.querySelectorAll('.lens-btn');
+    const lensContents = document.querySelectorAll('.lens-content');
+    const lensBadges = document.querySelectorAll('.lens-badge');
+
+    lensBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        lensBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.lens;
+        lensContents.forEach(el => {
+          el.textContent = mode === 'eng' ? el.dataset.eng : el.dataset.pm;
+        });
+        lensBadges.forEach(badge => {
+          badge.textContent = mode === 'eng' ? '⚡ Engineering & UI/UX Spec' : '📊 Product Strategy & KPI Spec';
+        });
+      });
+    });
+
+    // 4. Live Interactive App Iframe Toggle
+    function toggleIframe(id, url) {
+      const box = document.getElementById(id);
+      const iframe = box.querySelector('iframe');
+      const isOpen = box.classList.toggle('open');
+      if (isOpen && !iframe.src) {
+        iframe.src = url;
+      }
+    }
+
+    // 5. Operating System Steps
+    const osDetails = [
+      '<strong style="color:var(--text-primary);">01 / Analyze:</strong> Drawing on my scientific training and Product Management experience at Betechified, I analyze operational datasets and user workflows to pinpoint inefficiencies and high-value opportunities.',
+      '<strong style="color:var(--text-primary);">02 / Structure:</strong> I author clear 1-page PRDs, user stories, and RICE prioritization matrices ((Reach × Impact × Confidence) / Effort) so engineering effort maps directly to measurable KPIs.',
+      '<strong style="color:var(--text-primary);">03 / Design & Build:</strong> I prototype in Figma using tokenized Auto-Layout systems and build responsive, accessible interfaces using React 18, TypeScript, JavaScript (ES6+), HTML5, and CSS3 Grid/Flexbox.',
+      '<strong style="color:var(--text-primary);">04 / Deliver:</strong> Every build undergoes WCAG 2.1 AA contrast verification, cross-browser QA, and Git/GitHub CI/CD deployment to Vercel or Netlify.'
+    ];
+
+    function setOsStep(idx) {
+      document.querySelectorAll('.os-step-btn').forEach((b, i) => {
+        b.classList.toggle('active', i === idx);
+      });
+      document.getElementById('os-detail').innerHTML = osDetails[idx];
+    }
+
+    // 6. PRD Modals for All 8 Projects
+    const prdData = {
+      pulsebi: {
+        title: 'PulseBI — AI Revenue & Retention Analytics Suite',
+        body: `
+          <p><strong>Problem Statement:</strong> SaaS leadership teams struggle to correlate MRR churn spikes with cohort-level behavioral shifts without waiting on slow BI queries.</p>
+          <p><strong>Frontend Architecture:</strong> Built with React 18 memoized selectors (<code>useMemo</code>), Recharts ComposedCharts, and a deterministic What-If Churn Simulator that recalculates 12-month ARR runway at 60fps.</p>
+          <p><strong>Target KPIs:</strong> 42% faster executive anomaly detection; zero frame drops across multi-dimensional telemetry slices.</p>
+        `
+      },
+      formads: {
+        title: 'FormaDS — Multi-Brand Figma-to-React Design System',
+        body: `
+          <p><strong>Problem Statement:</strong> Multi-brand product squads suffer from UI inconsistency and accessibility regressions between Figma handoff and production React code.</p>
+          <p><strong>Frontend Architecture:</strong> 3-tier token engine paired with React Compound Components and a pure TypeScript WCAG 2.1 Relative Luminance contrast auditor.</p>
+          <p><strong>Target KPIs:</strong> 100% WCAG 2.1 AA contrast compliance; 35% reduction in UI QA tickets.</p>
+        `
+      },
+      scopeai: {
+        title: 'ScopeAI — Feedback Sentiment & RICE Prioritizer',
+        body: `
+          <p><strong>Problem Statement:</strong> Product roadmaps often get hijacked by subjective opinions rather than quantitative reach, impact, and engineering effort trade-offs.</p>
+          <p><strong>Frontend Architecture:</strong> Deterministic React <code>useReducer</code> state engine with inline RICE sliders and automated 1-page PRD specification output.</p>
+          <p><strong>Target KPIs:</strong> Cuts sprint planning alignment cycles by 60% while standardizing PRD quality.</p>
+        `
+      },
+      meridian: {
+        title: 'Meridian Geos — Geospatial & Earth Science Portal',
+        body: `
+          <p><strong>Problem Statement:</strong> Geological and mining consultancies often lack clear digital service taxonomies and structured technical inquiry funnels.</p>
+          <p><strong>Frontend Architecture:</strong> Semantic HTML5, CSS Grid/Flexbox responsive architecture, and modular ES6+ interaction controllers.</p>
+          <p><strong>Target KPIs:</strong> Streamlined B2B technical consultation discovery and mobile field accessibility.</p>
+        `
+      },
+      salespr: {
+        title: 'SalesPR — Revenue & Pipeline Performance Suite',
+        body: `
+          <p><strong>Problem Statement:</strong> Commercial teams lose revenue visibility when daily rep reporting and logistics scheduling live in disconnected spreadsheets.</p>
+          <p><strong>Frontend Architecture:</strong> Responsive KPI telemetry grid with interactive filtering and structured status views.</p>
+          <p><strong>Target KPIs:</strong> Improved sales team reporting accountability and pipeline velocity tracking.</p>
+        `
+      },
+      settlor: {
+        title: 'Settlor — Financial Settlement & Clearing Workflow',
+        body: `
+          <p><strong>Problem Statement:</strong> Financial reconciliation workflows are prone to manual entry errors and ambiguous clearing statuses.</p>
+          <p><strong>Frontend Architecture:</strong> Validated numerical form primitives and high-contrast tabular ledger layouts.</p>
+          <p><strong>Target KPIs:</strong> Zero-friction settlement verification and reduced input error rates.</p>
+        `
+      },
+      applitrack: {
+        title: 'Appli-Track — End-to-End Application Lifecycle Tracker',
+        body: `
+          <p><strong>Problem Statement:</strong> High-volume opportunity pipelines suffer from follow-up drop-offs without clear stage-gate visibility.</p>
+          <p><strong>Frontend Architecture:</strong> Client-side state engine with instant multi-criteria filtering and stage transition cards.</p>
+          <p><strong>Target KPIs:</strong> Complete funnel visibility from initial submission to final decision.</p>
+        `
+      },
+      trackktask: {
+        title: 'TrackKTask — Agile Task & Sprint Execution Manager',
+        body: `
+          <p><strong>Problem Statement:</strong> Cross-functional squads need a lightweight, zero-latency workspace to track sprint deliverables and priority states.</p>
+          <p><strong>Frontend Architecture:</strong> Event-driven JavaScript DOM reconciliation backed by LocalStorage persistence.</p>
+          <p><strong>Target KPIs:</strong> Supports 100% on-time sprint task completion and clear priority ownership.</p>
+        `
+      }
+    };
+
+    function openPrdModal(key) {
+      const item = prdData[key];
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-body').innerHTML = item.body;
+      document.getElementById('prd-modal').classList.add('open');
+    }
+
+    function closePrdModal() {
+      document.getElementById('prd-modal').classList.remove('open');
+    }
+
+    // 7. Copy Email & Contact Form Handler
+    function copyEmail() {
+      navigator.clipboard.writeText('ebubechukwukwuo@gmail.com');
+      const btn = document.getElementById('copy-email-btn');
+      btn.textContent = '✓ Copied ebubechukwukwuo@gmail.com!';
+      setTimeout(() => {
+        btn.innerHTML = 'ebubechukwukwuo@gmail.com &nbsp;📋 Copy';
+      }, 2200);
+    }
+
+    function handleContact(e) {
+      e.preventDefault();
+      const name = document.getElementById('c-name').value;
+      const email = document.getElementById('c-email').value;
+      const msg = document.getElementById('c-msg').value;
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
+      window.location.href = `mailto:ebubechukwukwuo@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    // 8. Interactive Mouse Spotlight & Card Hover Glow
+    const spotlight = document.getElementById('cursor-spotlight');
+    const hoverCards = document.querySelectorAll('.hover-card');
+
+    window.addEventListener('mousemove', (e) => {
+      spotlight.style.left = `${e.clientX}px`;
+      spotlight.style.top = `${e.clientY}px`;
+
+      hoverCards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // 9. Interactive Constellation Background Canvas
+    const canvas = document.getElementById('constellation-canvas');
+    const ctx = canvas.getContext('2d');
+    let nodes = [];
+    let mouse = { x: -9999, y: -9999 };
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    for (let i = 0; i < 52; i++) {
+      nodes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.42,
+        r: Math.random() * 1.8 + 1
+      });
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const styles = getComputedStyle(document.documentElement);
+      const nodeColor = styles.getPropertyValue('--canvas-node').trim();
+      const lineColor = styles.getPropertyValue('--canvas-line').trim();
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+
+        if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+        if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = nodeColor;
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const n2 = nodes[j];
+          const dist = Math.hypot(n.x - n2.x, n.y - n2.y);
+          if (dist < 135) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(n2.x, n2.y);
+            ctx.strokeStyle = lineColor;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        const mdist = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+        if (mdist < 165) {
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = nodeColor;
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+        }
+      }
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+  </script>
+</body>
+</html>
